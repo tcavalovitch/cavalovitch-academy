@@ -1,0 +1,46 @@
+{
+  "events": [
+    {
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "title": "Snowflake Search",
+      "message": "Pick a skill you know. Can you explain one answer two different ways?",
+      "theme": "winter"
+    },
+    {
+      "start": "2026-12-21",
+      "end": "2027-01-03",
+      "title": "Winter Lantern Walk",
+      "message": "Find a question that makes you think. Draw a picture to light the way.",
+      "theme": "winter"
+    },
+    {
+      "start": "2027-01-04",
+      "end": "2027-01-10",
+      "title": "New Year, New Strategy",
+      "message": "Choose a skill to revisit. Try a new way to check one answer.",
+      "theme": "gold"
+    },
+    {
+      "start": "2027-01-11",
+      "end": "2027-01-17",
+      "title": "The Great Estimate",
+      "message": "Before you solve a problem, predict the answer. How close did you get?",
+      "theme": "gold"
+    },
+    {
+      "start": "2027-01-18",
+      "end": "2027-01-24",
+      "title": "Math Detectives",
+      "message": "Find an answer choice that almost works. What mistake might lead to it?",
+      "theme": "academy"
+    },
+    {
+      "start": "2027-01-25",
+      "end": "2027-01-31",
+      "title": "Teach the Professor",
+      "message": "Choose a favorite skill. Tell me the first step you would teach a friend.",
+      "theme": "academy"
+    }
+  ]
+}
