@@ -1110,7 +1110,29 @@ function allowed175(){
  if(page==='gate'||page==='path')return db.approved&&!restricted.includes(currentSkill(db))
  return true
 }
-const client175={
+function recoverSeat175(id,policy,snap){
+ const cfg=policy.academy175
+ if(!policy.seat||!cfg||snap.t!==cfg.term||snap.round!==cfg.round)return false
+ const key='ca175.school.'+id+'.'+cfg.term+'.'+cfg.round
+ const old=JSON.parse(localStorage.getItem(key)||'null')
+ if(old&&(old.s!==policy.seat-1||old.t!==cfg.term||old.round!==cfg.round||old.answers?.length||old.events?.length||old.receipts?.length||old.progress?.length||old.pick!=null))return false
+ if(!snap.route.length&&!snap.events.length&&!Object.keys(snap.care||{}).length)return false
+ const r=fresh(policy.seat-1,snap.t,snap.round)
+ for(const [choice,at] of snap.route){if(!submit(r,choice))return false;r.answers.at(-1).at=at}
+ r.finished=snap.finished
+ r.progress=snap.progress.map(i=>({i,tries:[]}))
+ r.events=snap.events.map(({diagram,...x},n)=>({...x,model:'',id:'saved-'+n,code:skillAt(x.i).code,answer:typeof x.pick==='string'?x.pick:x.options[x.pick]??(x.good?x.correct:'Interactive response')}))
+ const indices=rows=>rows.map(at=>r.events.findIndex(q=>q.at===at)).filter(n=>n>=0)
+ r.care=structuredClone(snap.care)
+ for(const t of Object.values(r.care)){
+  t.pending=indices(t.pending)
+  for(const h of t.history)h.rows=indices(h.rows)
+ }
+ localStorage.setItem(key,JSON.stringify(r))
+ return true
+}
+
+const client175={recover:recoverSeat175,
  configure:configure175,pack:pack175,
  show(care=false){if(!active||paused)return false;if(care&&studentOffer(db))startCare174();else go('map');return true},
  respond174(x){
